@@ -16,6 +16,7 @@ import { AuthService } from '../../../../core/services/auth.service';
   templateUrl: './login.html',
   styleUrl: './login.css'
 })
+
 export class LoginComponent implements OnInit {
 
   email = '';
@@ -26,27 +27,33 @@ export class LoginComponent implements OnInit {
   constructor(
     private auth: AuthService,
     private router: Router
-  ) {}
+  ) { }
 
   ngOnInit(): void {
-    const theme = localStorage.getItem('theme');
 
-    if (theme === 'dark') {
-      document.body.classList.add('dark');
+    const theme = localStorage.getItem("theme");
+
+    if (theme === "dark") {
+      document.body.classList.add("dark");
     }
+
   }
 
-toggleDarkMode() {
-  document.body.classList.toggle('dark');
+  toggleDarkMode() {
 
-  if (document.body.classList.contains('dark')) {
-    document.body.style.background = 'black';
-  } else {
-    document.body.style.background = 'white';
+    document.body.classList.toggle("dark");
+
+    const theme =
+      document.body.classList.contains("dark")
+        ? "dark"
+        : "light";
+
+    localStorage.setItem("theme", theme);
+
   }
-}
 
   login() {
+
     this.auth.login(this.email, this.password)
       .then(() => {
         this.router.navigate(
@@ -55,9 +62,11 @@ toggleDarkMode() {
         );
       })
       .catch(err => alert(err.message));
+
   }
 
   loginWithGoogle() {
+
     this.auth.loginWithGoogle()
       .then(() => {
         this.router.navigate(
@@ -66,5 +75,7 @@ toggleDarkMode() {
         );
       })
       .catch(err => alert(err.message));
+
   }
+
 }

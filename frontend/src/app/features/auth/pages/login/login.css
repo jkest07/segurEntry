@@ -1,313 +1,598 @@
 @import '@fortawesome/fontawesome-free/css/all.min.css';
 
-/* VARIABLES */
+/*==================================
+VARIABLES
+==================================*/
 
-:root {
-  --bg: #f4f6f9;
-  --card: #ffffff;
-  --text: #111827;
-  --input: #ffffff;
-  --border: #d1d5db;
-  --primary: #2563eb;
+:host{
+  --bg:#EEF4FF;
+  --card:#FFFFFF;
+  --input:#FFFFFF;
+
+  --text:#323b4e;
+  --subtitle:#3B82F6;
+
+  --border:#e6eaee;
+
+  --primary:#2563EB;
+  --primaryHover:#1D4ED8;
 }
 
-body.dark {
-  --bg: #0f172a;
-  --card: #1e293b;
-  --text: #f8fafc;
-  --input: #334155;
-  --border: #475569;
-  --primary: #3b82f6;
+:host-context(body.dark){
+  --bg:#162033;
+  --card:#334155;
+  --input:#475569;
+
+  --text:#eef0f2;
+  --subtitle:#93C5FD;
+
+  --border:#64748B;
+
+  --primary:#3B82F6;
+  --primaryHover:#60A5FA;
+
+  --shadow:0 15px 40px rgba(0,0,0,.35);
 }
 
-/* RESET */
+/*==================================
+RESET
+==================================*/
 
-* {
-  margin: 0;
-  padding: 0;
-  box-sizing: border-box;
+*{
+  margin:0;
+  padding:0;
+  box-sizing:border-box;
 }
 
-/* CONTENEDOR */
+/*==================================
+CONTENEDOR
+==================================*/
 
-.container {
-  min-height: 100vh;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  background: var(--bg);
-  padding: 20px;
+.container{
+  min-height:100vh;
+  width:100%;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  padding:20px;
+
+  background:var(--bg);
+
+  transition:.35s;
 }
 
-/* CARD */
+/*==================================
+CARD
+==================================*/
 
-.card {
-  width: 100%;
-  max-width: 420px;
+.card{
 
-  background: var(--card);
+  width:100%;
+  max-width:430px;
 
-  padding: 35px;
+  background:var(--card);
 
-  border-radius: 20px;
+  padding:35px;
 
-  box-shadow:
-    0 10px 30px rgba(0, 0, 0, .15);
+  border-radius:22px;
 
-  color: var(--text);
+  box-shadow:var(--shadow);
 
-  transition: .3s;
+  color:var(--text);
+
+  transition:.35s;
+
+}
+
+.card:hover{
+
+  transform:translateY(-4px);
+
+}
+
+/*==================================
+BOTON MODO OSCURO
+==================================*/
+
+.toggle-container{
+
+  display:flex;
+  justify-content:flex-end;
+
+  margin-bottom:15px;
+
+}
+
+.theme-btn{
+
+  background:none;
+  border:none;
+
+  cursor:pointer;
+
+  color:var(--text);
+
+  font-size:24px;
+
+  transition:.3s;
+
+}
+
+.theme-btn:hover{
+
+  transform:rotate(20deg) scale(1.1);
+
+}
+
+/*==================================
+LOGO
+==================================*/
+
+.logo{
+
+  text-align:center;
+
+  font-size:60px;
+
+  color:var(--text);
+
+  margin-bottom:15px;
+
+}
+
+/*==================================
+TEXTOS
+==================================*/
+
+h2{
+
+  text-align:center;
+
+  letter-spacing:4px;
+
+  color:var(--text);
+
+  margin-bottom:10px;
+
+}
+
+.subtitle{
+
+  text-align:center;
+
+  color:var(--text);
+
+  margin-bottom:30px;
+
+  font-size:14px;
+
+  font-weight:500;
+
+}
+
+/*==================================
+INPUTS
+==================================*/
+
+.input-group{
+
+  display:flex;
+  align-items:center;
+
+  height:55px;
+
+  padding:0 15px;
+
+  margin-bottom:15px;
+
+  border-radius:14px;
+
+  border:2px solid var(--border);
+
+  background:var(--input);
+
+  transition:.3s;
+
+}
+
+.input-group:hover{
+
+  border-color:var(--primary);
+
+}
+
+.input-group:focus-within{
+
+  border-color:var(--primary);
+
+  box-shadow:0 0 0 4px rgba(37,99,235,.15);
+
+}
+
+.input-group i{
+
+  color:var(--primary);
+
+  font-size:17px;
+
+  min-width:20px;
+
+}
+
+.input-group input{
+
+  flex:1;
+
+  border:none;
+  outline:none;
+
+  background:none;
+
+  padding-left:10px;
+
+  color:var(--text);
+
+  font-size:15px;
+
+  font-weight:600;
+
+}
+
+.input-group input::placeholder{
+
+  color:var(--text);
+
+  opacity:.55;
+
+}
+
+.eye-btn{
+
+  border:none;
+  background:none;
+
+  cursor:pointer;
+
+  color:var(--primary);
+
+  font-size:16px;
+
+}
+
+.eye-btn:hover{
+
+  opacity:.8;
+
+}
+
+/*==================================
+RECUPERAR CONTRASEÑA
+==================================*/
+
+.forgot{
+
+  text-align:right;
+
+  margin-bottom:22px;
+
+}
+
+.forgot a{
+
+  color:var(--text);
+
+  text-decoration:none;
+
+  font-size:14px;
+
+  font-weight:600;
+
+}
+
+.forgot a:hover{
+
+  text-decoration:underline;
+
+}
+
+/*==================================
+BOTON LOGIN
+==================================*/
+
+.login-btn{
+
+  width:100%;
+
+  padding:14px;
+
+  border-radius:14px;
+
+  border:2px solid var(--primary);
+
+  background:transparent;
+
+  color:var(--primary);
+
+  font-size:15px;
+
+  font-weight:700;
+
+  cursor:pointer;
+
+  transition:all .3s ease;
+
+}
+
+/* MODO CLARO */
+
+.login-btn:hover{
+
+  background:var(--primary);
+
+  color:#fff;
+
+  box-shadow:0 10px 20px rgba(37,99,235,.35);
+
+  transform:translateY(-2px);
+
 }
 
 /* MODO OSCURO */
 
-.toggle-container {
-  display: flex;
-  justify-content: flex-end;
-  margin-bottom: 15px;
+:host-context(body.dark) .login-btn{
+
+  background:var(--primary);
+
+  color:white;
+
 }
 
-.theme-btn {
-  width: auto;
+:host-context(body.dark) .login-btn:hover{
 
-  background: transparent;
-  border: none;
+  background:transparent;
 
-  color: var(--text);
+  color:var(--primary);
 
-  font-size: 22px;
+  border-color:var(--primary);
 
-  cursor: pointer;
-
-  padding: 0;
 }
 
-/* LOGO */
+/*==================================
+DIVISOR
+==================================*/
 
-.logo {
-  text-align: center;
+.divider{
 
-  font-size: 55px;
+  margin:25px 0;
 
-  color: var(--primary);
+  text-align:center;
 
-  margin-bottom: 15px;
+  position:relative;
+
 }
 
-/* TITULOS */
+.divider::before{
 
-h2 {
-  text-align: center;
-  margin-bottom: 8px;
+  content:"";
+
+  position:absolute;
+
+  left:0;
+  right:0;
+
+  top:50%;
+
+  height:1px;
+
+  background:var(--border);
+
+  z-index:-1;
+
 }
 
-.subtitle {
-  text-align: center;
+.divider span{
 
-  color: #9ca3af;
+  padding:0 10px;
 
-  margin-bottom: 25px;
+  background:var(--card);
 
-  font-size: 14px;
+  color:var(--primary);
+
+  font-weight:700;
+
 }
 
-/* INPUTS */
+/*==================================
+BOTON GOOGLE
+==================================*/
 
-.input-group {
-  display: flex;
-  align-items: center;
+.google-btn{
 
-  height: 52px;
+  width:100%;
 
-  border: 1px solid var(--border);
+  padding:14px;
 
-  border-radius: 10px;
+  border-radius:14px;
 
-  background: var(--input);
+  border:2px solid var(--primary);
 
-  padding: 0 15px;
+  background:transparent;
 
-  margin-bottom: 15px;
+  color:var(--primary);
 
-  transition: .3s;
+  font-weight:700;
+
+  display:flex;
+  justify-content:center;
+  align-items:center;
+
+  gap:10px;
+
+  cursor:pointer;
+
+  transition:.3s;
+
 }
 
-.input-group:focus-within {
-  border-color: var(--primary);
+.google-btn i{
+
+  font-size:18px;
+
 }
 
-.icon {
-  color: #9ca3af;
+/* MODO CLARO */
+
+.google-btn:hover{
+
+  background:var(--primary);
+
+  color:white;
+
+  transform:translateY(-2px);
+
 }
 
-.input-group input {
-  flex: 1;
+/* MODO OSCURO */
 
-  border: none;
-  outline: none;
+:host-context(body.dark) .google-btn{
 
-  background: transparent;
+  background:var(--primary);
 
-  color: var(--text);
+  color:white;
 
-  padding-left: 12px;
-
-  font-size: 14px;
 }
 
-.input-group input::placeholder {
-  color: #9ca3af;
+:host-context(body.dark) .google-btn:hover{
+
+  background:transparent;
+
+  color:var(--primary);
+
 }
 
-/* OJO PASSWORD */
+/*==================================
+LINK REGISTRO
+==================================*/
 
-.eye-btn {
-  width: auto;
+.link{
 
-  border: none;
-  background: transparent;
+  margin-top:25px;
 
-  color: var(--text);
+  text-align:center;
 
-  cursor: pointer;
+  color:var(--text);
 
-  padding: 0;
+  font-size:15px;
 
-  margin: 0;
+  font-weight:500;
+
 }
 
-.eye-btn i {
-  font-size: 16px;
+.link a{
+
+  color:var(--primary);
+
+  text-decoration:none;
+
+  font-weight:700;
+
 }
 
-/* BOTON LOGIN */
+.link a:hover{
 
-.login-btn {
-  width: 100%;
+  text-decoration:underline;
 
-  padding: 12px;
-
-  border: none;
-  border-radius: 10px;
-
-  background: var(--primary);
-
-  color: white;
-
-  font-weight: 600;
-
-  cursor: pointer;
-
-  transition: .3s;
 }
 
-.login-btn:hover {
-  opacity: .9;
-}
+/*==================================
+RESPONSIVE
+==================================*/
 
-/* DIVISOR */
+@media(max-width:768px){
 
-.divider {
-  margin: 20px 0;
-  position: relative;
-  text-align: center;
-}
+  .card{
 
-.divider span {
-  background: var(--card);
-  padding: 0 10px;
-  color: #9ca3af;
-}
+    max-width:450px;
 
-.divider::before {
-  content: "";
+    padding:32px;
 
-  position: absolute;
-
-  left: 0;
-  right: 0;
-  top: 50%;
-
-  height: 1px;
-
-  background: var(--border);
-
-  z-index: -1;
-}
-
-/* GOOGLE */
-
-.google-btn {
-  width: 100%;
-
-  display: flex;
-  align-items: center;
-  justify-content: center;
-
-  gap: 10px;
-
-  padding: 12px;
-
-  border: 1px solid var(--border);
-  border-radius: 10px;
-
-  background: white;
-
-  color: #111827;
-
-  cursor: pointer;
-
-  transition: .3s;
-}
-
-.google-btn:hover {
-  background: #f3f4f6;
-}
-
-.google-btn i {
-  font-size: 18px;
-}
-
-/* LINKS */
-
-.link {
-  text-align: center;
-
-  margin-top: 20px;
-
-  font-size: 14px;
-}
-
-.link a {
-  color: var(--primary);
-
-  text-decoration: none;
-
-  font-weight: 600;
-}
-
-.link a:hover {
-  text-decoration: underline;
-}
-
-/* RESPONSIVE */
-
-@media (max-width: 480px) {
-
-  .card {
-    padding: 25px;
   }
 
-  .logo {
-    font-size: 45px;
+}
+
+@media(max-width:480px){
+
+  .container{
+
+    padding:15px;
+
   }
 
-  h2 {
-    font-size: 24px;
+  .card{
+
+    padding:24px;
+
+    border-radius:18px;
+
   }
 
-  .subtitle {
-    font-size: 13px;
+  .logo{
+
+    font-size:50px;
+
+  }
+
+  h2{
+
+    font-size:30px;
+
+    letter-spacing:3px;
+
+  }
+
+  .subtitle{
+
+    font-size:13px;
+
+  }
+
+  .input-group{
+
+    height:52px;
+
+  }
+
+}
+
+@media(max-width:360px){
+
+  .card{
+
+    padding:18px;
+
+  }
+
+  .logo{
+
+    font-size:42px;
+
+  }
+
+  h2{
+
+    font-size:24px;
+
+  }
+
+  .login-btn,
+  .google-btn{
+
+    padding:12px;
+
+    font-size:14px;
+
   }
 
 }

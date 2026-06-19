@@ -1,70 +1,70 @@
 {
-  "hash": "837f0072",
-  "configHash": "6276fd71",
-  "lockfileHash": "0413de3c",
-  "browserHash": "c52c2879",
+  "hash": "b1b96d69",
+  "configHash": "ad7352c8",
+  "lockfileHash": "d2bfc74e",
+  "browserHash": "62a5407f",
   "optimized": {
     "@angular/common": {
       "src": "../../../../../../node_modules/@angular/common/fesm2022/common.mjs",
       "file": "@angular_common.js",
-      "fileHash": "46d386d7",
+      "fileHash": "28a8ca69",
       "needsInterop": false
     },
     "@angular/core": {
       "src": "../../../../../../node_modules/@angular/core/fesm2022/core.mjs",
       "file": "@angular_core.js",
-      "fileHash": "c2adb282",
+      "fileHash": "5e231ee7",
       "needsInterop": false
     },
     "@angular/fire/app": {
       "src": "../../../../../../node_modules/@angular/fire/fesm2022/angular-fire-app.mjs",
       "file": "@angular_fire_app.js",
-      "fileHash": "f46146d9",
+      "fileHash": "54efb0cf",
       "needsInterop": false
     },
     "@angular/fire/auth": {
       "src": "../../../../../../node_modules/@angular/fire/fesm2022/angular-fire-auth.mjs",
       "file": "@angular_fire_auth.js",
-      "fileHash": "3c59acda",
+      "fileHash": "14ed72e1",
       "needsInterop": false
     },
     "@angular/forms": {
       "src": "../../../../../../node_modules/@angular/forms/fesm2022/forms.mjs",
       "file": "@angular_forms.js",
-      "fileHash": "d1071751",
+      "fileHash": "1ae8cbdf",
       "needsInterop": false
     },
     "@angular/platform-browser": {
       "src": "../../../../../../node_modules/@angular/platform-browser/fesm2022/platform-browser.mjs",
       "file": "@angular_platform-browser.js",
-      "fileHash": "040c911e",
+      "fileHash": "9fb9cf8d",
       "needsInterop": false
     },
     "@angular/router": {
       "src": "../../../../../../node_modules/@angular/router/fesm2022/router.mjs",
       "file": "@angular_router.js",
-      "fileHash": "ee08e19a",
+      "fileHash": "7230b907",
       "needsInterop": false
     },
     "zone.js": {
       "src": "../../../../../../node_modules/zone.js/fesm2015/zone.js",
       "file": "zone__js.js",
-      "fileHash": "696fb8e9",
+      "fileHash": "bb1afd47",
       "needsInterop": true
     }
   },
   "chunks": {
-    "chunk-YDLYF2EI": {
-      "file": "chunk-YDLYF2EI.js"
+    "chunk-NIGNZ2Q5": {
+      "file": "chunk-NIGNZ2Q5.js"
     },
-    "chunk-WTAO2LKK": {
-      "file": "chunk-WTAO2LKK.js"
+    "chunk-XA3RW76M": {
+      "file": "chunk-XA3RW76M.js"
     },
-    "chunk-3OBMPTRV": {
-      "file": "chunk-3OBMPTRV.js"
+    "chunk-6FM5YD6I": {
+      "file": "chunk-6FM5YD6I.js"
     },
-    "chunk-GXG4NIDN": {
-      "file": "chunk-GXG4NIDN.js"
+    "chunk-YPP3FUNL": {
+      "file": "chunk-YPP3FUNL.js"
     },
     "chunk-5K356HEJ": {
       "file": "chunk-5K356HEJ.js"
